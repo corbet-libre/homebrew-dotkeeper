@@ -2,25 +2,25 @@ class Dotkeeper < Formula
   desc "P2P file sync with git history — embedded Syncthing + staggered git auto-backup"
   homepage "https://dotkeeper.corbet.ch"
   license "AGPL-3.0-only"
-  version "0.8.0"
+  version "0.8.1"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/julian-corbet/dotkeeper/releases/download/v0.8.0/dotkeeper_0.8.0_darwin_arm64.tar.gz"
-      sha256 "50a11556fe94a5c6cb6a6f6589982fea3a9b1a93ef1bfeca09503ec47e100af3"
+      url "https://github.com/julian-corbet/dotkeeper/releases/download/v0.8.1/dotkeeper_0.8.1_darwin_arm64.tar.gz"
+      sha256 "882545885173327a1e23032b59e9c09c0e6bbabb6f26e1869e3ecc3abcae6485"
     else
-      url "https://github.com/julian-corbet/dotkeeper/releases/download/v0.8.0/dotkeeper_0.8.0_darwin_amd64.tar.gz"
-      sha256 "dc4422fbfc462a0a6478f11094eb695b0fcee768e1e07faef1998662fff36788"
+      url "https://github.com/julian-corbet/dotkeeper/releases/download/v0.8.1/dotkeeper_0.8.1_darwin_amd64.tar.gz"
+      sha256 "12cc542c4bd9add3b9c496e5bec038f504e750dfdb1018c5ec07a12edc8d8de0"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/julian-corbet/dotkeeper/releases/download/v0.8.0/dotkeeper_0.8.0_linux_arm64.tar.gz"
-      sha256 "4a364f312b775b9efac21785b3f9b4485b14c9a7b49dd5fe491e81ccb1322061"
+      url "https://github.com/julian-corbet/dotkeeper/releases/download/v0.8.1/dotkeeper_0.8.1_linux_arm64.tar.gz"
+      sha256 "19a98cbb55eec1676f72978814575c9db0d758503b8bddfc277a82bdacd8ff04"
     else
-      url "https://github.com/julian-corbet/dotkeeper/releases/download/v0.8.0/dotkeeper_0.8.0_linux_amd64.tar.gz"
-      sha256 "31f43aefaf859ae11a4a40c2074470199204684eca59beab91f06f1a8eefda80"
+      url "https://github.com/julian-corbet/dotkeeper/releases/download/v0.8.1/dotkeeper_0.8.1_linux_amd64.tar.gz"
+      sha256 "6d5ebeb6d00916756b7e5233495746dd71827807fa6ab6d021430f9f2f0f8be9"
     end
   end
 
