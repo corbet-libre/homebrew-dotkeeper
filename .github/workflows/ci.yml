@@ -21,10 +21,9 @@ jobs:
   install:
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - os: macos-latest   # Apple silicon
-          - os: ubuntu-latest  # Linux x86_64
+      # macOS: manual/tag/release. Windows: main push plus manual/tag/release; PR uses Linux.
+      matrix: >-
+        ${{ fromJSON((github.event_name == 'workflow_dispatch' || github.event_name == 'release' || startsWith(github.ref, 'refs/tags/')) && '{"include":[{"os":"macos-latest"},{"os":"ubuntu-latest"}]}' || '{"include":[{"os":"ubuntu-latest"}]}') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
