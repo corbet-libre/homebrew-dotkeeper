@@ -1,0 +1,8 @@
+schema = 1
+project = "homebrew-dotkeeper"
+
+# Ruby formula syntax only; actual macOS/Homebrew installation is retained as a separately selected native gate.
+
+[checks.syntax]
+kind = "commands"
+commands = [["ruby", "-c", "Formula/dotkeeper.rb"]]
