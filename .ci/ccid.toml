@@ -6,3 +6,21 @@ project = "homebrew-dotkeeper"
 [checks.syntax]
 kind = "commands"
 commands = [["ruby", "-c", "Formula/dotkeeper.rb"]]
+cache_tools = [["ruby", "--version"]]
+
+# Linux install gate (CI ubuntu leg): exact script in .ci/install.sh, served by
+# the job-local Linuxbrew bootstrap in .ci/run-cached.sh (immutable brew pin,
+# no host prefix/sudo). Fresh-only: installs live release bottles, so it runs
+# via `ccid check`, never cached; `brew --version` is recorded in the job log.
+[checks.install]
+kind = "commands"
+commands = [["bash", ".ci/install.sh"]]
+
+[render]
+tool_revision = "77a5ac18542750de020ebf753d22c3200530282b"
+
+[jobs.verify]
+scheduler = "crow"
+checks = ["syntax", "install"]
+workflow = "repository-jobs"
+command = ["bash", ".ci/run-cached.sh"]
