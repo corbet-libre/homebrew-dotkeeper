@@ -49,6 +49,9 @@ export PATH="$BREW_HOME/Homebrew/bin:$PATH"
 mkdir -p "$BREW_HOME/bin"
 export PATH="$BREW_HOME/bin:$PATH"
 export HOMEBREW_NO_AUTO_UPDATE=1
+# Homebrew looks for /usr/bin/curl and /usr/bin/git, which the Crow agent pod does not have; point it at
+# the ones the job already resolved (the same executables the rest of this script uses).
+export HOMEBREW_CURL_PATH="$(command -v curl)" HOMEBREW_GIT_PATH="$(command -v git)"
 brew tap | grep -qx "homebrew/core" || brew tap homebrew/core
 export PROTO_HOME="$toolchains/proto" RUSTUP_HOME="$toolchains/rustup"
 shared_cargo_home=${CARGO_HOME:-}
