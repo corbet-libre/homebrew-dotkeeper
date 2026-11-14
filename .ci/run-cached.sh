@@ -22,7 +22,7 @@ mkdir -p "$state/moon-cache/hashes" "$state/moon-cache/outputs" "$state/moon-hom
 mkdir -p .moon/cache
 # Tool installation is an explicit part of this job, in persistent CI storage.
 tool_source=github:NixOS/nixpkgs/b7c2ada94fe99c15b0dbcf4d11fd7850b957a436
-tool_paths=$(nix build --no-link --print-out-paths "$tool_source#moon" "$tool_source#proto" "$tool_source#ruby")
+tool_paths=$(nix build --no-link --print-out-paths "$tool_source#moon" "$tool_source#proto" "$tool_source#ruby" "$tool_source#coreutils" "$tool_source#gnugrep" "$tool_source#gnused" "$tool_source#gawk" "$tool_source#findutils")
 for path in $tool_paths; do PATH="$path/bin:$PATH"; done
 # Scoped Linuxbrew bootstrap: immutable Homebrew/brew commit (7.0.8,
 # a57af195cf9d7addb48bdb1204c9151313cd0057, tag resolved via releases API),
