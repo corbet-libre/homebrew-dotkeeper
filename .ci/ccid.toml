@@ -24,4 +24,3 @@ runs_on = "linux"
 checks = ["syntax", "install"]
 workflow = "ci"
 command = ["bash", ".ci/run-cached.sh"]
-events = ["manual"]
