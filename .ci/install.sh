@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Linux install gate (CI `Formula` job, ubuntu leg, verbatim steps).
-# `brew` comes from the job-local Linuxbrew bootstrap in .ci/run-cached.sh
-# (immutable pin, no host prefix/sudo); the guard below stays as fail-closed
+# macOS install gate (job brew-install, run by hand as a release gate; see .ci/ccid.toml).
+# `brew` comes from the macOS clone itself.
 # fallback. Fresh-only: installs real bottles from the live network, so it
 # runs via `ccid check`, never cached.
 # The macOS matrix leg needs a mac runner: exact native platform contract,
@@ -9,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 if ! command -v brew >/dev/null 2>&1; then
-  echo "brew is required on PATH (job-local Linuxbrew bootstrap in .ci/run-cached.sh)." >&2
+  echo "brew is required on PATH." >&2
   exit 2
 fi
 tap_dir="$(brew --repository)/Library/Taps/corbet-labs/homebrew-dotkeeper"

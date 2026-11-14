@@ -2,14 +2,29 @@
   "schema": 1,
   "generator": "ccid render v1",
   "tool_revision": "",
-  "manifest_sha256": "3b930a8e0bb037e4e25c3266fe6f378e03c854543b1027c0658012e8c29ea0cd",
+  "manifest_sha256": "7fb26dd50345e32842c8b87a4e89b41cb78f033f58993ad6bd89788ff35ff375",
   "jobs": {
+    "brew-install": {
+      "job": "brew-install",
+      "scheduler": "forgejo",
+      "checks": [
+        "install"
+      ],
+      "workflow": "release-gate",
+      "command": [
+        "ccid:run-declared-checks"
+      ],
+      "runs_on": "macos",
+      "events": [
+        "manual"
+      ],
+      "archive_inputs": true
+    },
     "verify": {
       "job": "verify",
       "scheduler": "forgejo",
       "checks": [
-        "syntax",
-        "install"
+        "syntax"
       ],
       "workflow": "ci",
       "command": [

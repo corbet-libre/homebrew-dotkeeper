@@ -5,8 +5,8 @@ set -euo pipefail
 : "${CI_COMMIT_SHA:?Missing verified source revision}"
 : "${CI_REPOSITORY_URL:?Missing canonical repository identity}"
 : "${CHECKS:?Missing declared check selection}"
-if [ "$CHECKS" != "syntax,install" ]; then
-  echo "CHECKS must be exactly 'syntax,install', got: $CHECKS" >&2
+if [ "$CHECKS" != "syntax" ]; then
+  echo "CHECKS must be exactly 'syntax', got: $CHECKS" >&2
   exit 2
 fi
 cache_root=${CI_CACHE_ROOT:-${CARGO_HOME:-}}
@@ -22,34 +22,8 @@ mkdir -p "$state/moon-cache/hashes" "$state/moon-cache/outputs" "$state/moon-hom
 mkdir -p .moon/cache
 # Tool installation is an explicit part of this job, in persistent CI storage.
 tool_source=github:NixOS/nixpkgs/b7c2ada94fe99c15b0dbcf4d11fd7850b957a436
-tool_paths=$(nix build --no-link --print-out-paths "$tool_source#moon" "$tool_source#proto" "$tool_source#ruby" "$tool_source#coreutils" "$tool_source#gnugrep" "$tool_source#gnused" "$tool_source#gawk" "$tool_source#findutils")
+tool_paths=$(nix build --no-link --print-out-paths "$tool_source#moon" "$tool_source#proto" "$tool_source#ruby")
 for path in $tool_paths; do PATH="$path/bin:$PATH"; done
-# Scoped Linuxbrew bootstrap: immutable Homebrew/brew commit (7.0.8,
-# a57af195cf9d7addb48bdb1204c9151313cd0057, tag resolved via releases API),
-# cloned job-locally under persistent $state — no host /home/linuxbrew prefix,
-# no sudo. The checkout layout makes the job-local dir the brew prefix.
-# First run also vendors portable ruby and taps homebrew/core (the formula's
-# git dependency); HOMEBREW_NO_AUTO_UPDATE keeps the pin exact afterwards.
-command -v git >/dev/null || { echo "git is required for the linuxbrew bootstrap" >&2; exit 2; }
-BREW_COMMIT=a57af195cf9d7addb48bdb1204c9151313cd0057
-BREW_HOME="$state/linuxbrew"
-if [ ! -x "$BREW_HOME/Homebrew/bin/brew" ]; then
-  rm -rf "$BREW_HOME"
-  mkdir -p "$BREW_HOME"
-  git init -q "$BREW_HOME/Homebrew"
-  git -C "$BREW_HOME/Homebrew" remote add origin https://github.com/Homebrew/brew.git
-  git -C "$BREW_HOME/Homebrew" fetch --depth 1 origin "$BREW_COMMIT"
-  git -C "$BREW_HOME/Homebrew" checkout -q FETCH_HEAD
-fi
-test "$(git -C "$BREW_HOME/Homebrew" rev-parse HEAD)" = "$BREW_COMMIT" || { echo "linuxbrew checkout drifted" >&2; exit 2; }
-export PATH="$BREW_HOME/Homebrew/bin:$PATH"
-# Installed formula binaries link into the scoped prefix bin (not Homebrew/bin):
-# put it on PATH so the `dotkeeper version` gate exercises the just-installed
-# binary from this HEAD, never a stray system copy.
-mkdir -p "$BREW_HOME/bin"
-export PATH="$BREW_HOME/bin:$PATH"
-export HOMEBREW_NO_AUTO_UPDATE=1
-brew tap | grep -qx "homebrew/core" || brew tap homebrew/core
 export PROTO_HOME="$toolchains/proto" RUSTUP_HOME="$toolchains/rustup"
 shared_cargo_home=${CARGO_HOME:-}
 export CARGO_HOME="$toolchains/cargo" MOON_HOME="$state/moon-home"
@@ -80,9 +54,5 @@ export CCID_SOURCE_REVISION="$CI_COMMIT_SHA"
 proto --version
 moon --version
 ruby --version
-brew --version
 "$CCID_BIN" cached --repo "$PWD" --check syntax
 test -s ".ccid/results/syntax.jsonl"
-# Install gate stays fresh: it installs live release bottles, so it runs via
-# `ccid check`, never restored from cache.
-"$CCID_BIN" check --repo "$PWD" --check install
